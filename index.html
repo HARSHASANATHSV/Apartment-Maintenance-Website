@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anu Mithila Vana Apartment — Maintenance &amp; Utility Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN PORTAL -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">AMV</div>
+        <div>
+          <h1>Anu Mithila Vana Apartment</h1>
+          <p>Monthly Maintenance, Electricity &amp; Expenditure Portal (20 Flats)</p>
+        </div>
+      </div>
+
+      <div class="login-tabs" role="tablist">
+        <button type="button" class="login-tab active" data-login-mode="admin">Administrator Login</button>
+        <button type="button" class="login-tab" data-login-mode="resident">Flat Owner / Resident</button>
+      </div>
+
+      <form id="admin-login-form" class="login-form">
+        <div class="form-group">
+          <label for="admin-username">Admin Username</label>
+          <input type="text" id="admin-username" placeholder="admin" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="admin-pin">Admin Password / PIN</label>
+          <input type="password" id="admin-pin" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In as Administrator</button>
+        <div class="login-helper">
+          <span>Default: <code>admin</code> / <code>admin123</code></span>
+          <button type="button" id="fill-demo-admin" class="btn-link">Quick-Fill</button>
+        </div>
+      </form>
+
+      <form id="resident-login-form" class="login-form hidden">
+        <div class="form-group">
+          <label for="resident-flat">Select Flat Number</label>
+          <select id="resident-flat" required></select>
+        </div>
+        <div class="form-group">
+          <label for="resident-pin">Resident PIN</label>
+          <input type="password" id="resident-pin" placeholder="Default: FlatNo + 0 (e.g. 0010)" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">View My Flat Bills &amp; Receipts</button>
+        <div class="login-helper">
+          <span>Default PIN for Flat 001 is <code>0010</code>, Flat 101 is <code>1010</code></span>
+          <button type="button" id="fill-demo-resident" class="btn-link">Quick-Fill 001</button>
+        </div>
+      </form>
+
+      <div id="login-error" class="alert alert-error hidden"></div>
+
+      <div class="login-footer">
+        <span id="login-storage-pill" class="pill pill-muted">Checking storage...</span>
+        <span id="login-months-info">Pre-loaded: Nov 2026 &amp; Dec 2026 Ledgers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge sm">AMV</div>
+        <div class="sidebar-title">
+          <strong id="sidebar-apt-name">Anu Mithila Vana</strong>
+          <small id="sidebar-role-label">Administrator</small>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div id="sync-status-badge" class="sync-status">Saved locally</div>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="btn btn-outline btn-sm mobile-only">☰</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="muted-text"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="global-month-wrap" class="month-picker-wrap">
+            <label for="global-month-select">Active Month:</label>
+            <select id="global-month-select"></select>
+          </div>
+          <button type="button" id="topbar-export-xlsx" class="btn btn-primary btn-sm admin-only">Export Excel (.xlsx)</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/seed-data.js"></script>
+  <script src="js/xlsx-engine.js"></script>
+  <script src="js/pdf-engine.js"></script>
+  <script src="js/sheets-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
